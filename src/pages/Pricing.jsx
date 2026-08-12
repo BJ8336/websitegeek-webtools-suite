@@ -123,7 +123,7 @@ function Pricing() {
           </span>
           <p className="text-sm font-semibold uppercase tracking-wide text-indigo-600">Pro</p>
           <p className="mt-2 text-4xl font-bold text-slate-900">
-            $49<span className="text-base font-medium text-slate-400"> one-time</span>
+            $39<span className="text-base font-medium text-slate-400"> one-time</span>
           </p>
           <p className="mt-2 text-sm text-slate-500">
             Pay once, unlock Pro for good — no subscription, no recurring charge.
@@ -147,7 +147,7 @@ function Pricing() {
             disabled={isPro}
             className="mt-7 w-full rounded-lg bg-indigo-600 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-default disabled:bg-slate-200 disabled:text-slate-500"
           >
-            {isPro ? "You're on Pro" : 'Get Pro — $49 one-time'}
+            {isPro ? "You're on Pro" : 'Get Pro — $39 one-time'}
           </button>
         </div>
       </div>
