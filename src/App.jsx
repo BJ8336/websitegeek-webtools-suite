@@ -32,6 +32,9 @@ import UnclosedTagFinder from './tools/unclosed-tag-finder/UnclosedTagFinder'
 import NumberBaseConverter from './tools/number-base-converter/NumberBaseConverter'
 import MarkdownToHtml from './tools/markdown-to-html/MarkdownToHtml'
 import Slugify from './tools/slugify/Slugify'
+import IpAddressTools from './tools/ip-address-tools/IpAddressTools'
+import UtmBuilder from './tools/utm-builder/UtmBuilder'
+import MockDataGenerator from './tools/mock-data-generator/MockDataGenerator'
 
 // Tools with a real implementation. Everything else in toolsConfig still
 // falls back to ToolPlaceholder until its phase is built.
@@ -63,6 +66,9 @@ const TOOL_COMPONENTS = {
   'number-base-converter': NumberBaseConverter,
   'markdown-to-html': MarkdownToHtml,
   slugify: Slugify,
+  'ip-address-tools': IpAddressTools,
+  'utm-builder': UtmBuilder,
+  'mock-data-generator': MockDataGenerator,
 }
 
 function App() {
