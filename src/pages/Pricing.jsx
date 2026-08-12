@@ -6,7 +6,7 @@ import { useToast } from '../context/ToastContext'
 import { useDocumentHead } from '../hooks/useDocumentHead'
 
 const FREE_FEATURES = [
-  '38 free tools, fully usable — no signup required',
+  '42 free tools, fully usable — no signup required',
   'Every tool does its core job for free — nothing is a locked "preview"',
   'Formatters, converters, generators, and encoders, all client-side',
   'Nothing you paste or upload is ever sent to a server',
@@ -86,7 +86,7 @@ function Pricing() {
       <div className="text-center">
         <h1 className="text-3xl font-bold text-slate-900">Simple, honest pricing</h1>
         <p className="mx-auto mt-2 max-w-xl text-slate-600">
-          All 38 tools work for free, no signup, no usage cap — nothing you paste or upload ever
+          All 42 tools work for free, no signup, no usage cap — nothing you paste or upload ever
           leaves your browser. Pro raises batch limits and unlocks deeper configuration on top.
         </p>
       </div>
@@ -123,7 +123,7 @@ function Pricing() {
           </span>
           <p className="text-sm font-semibold uppercase tracking-wide text-indigo-600">Pro</p>
           <p className="mt-2 text-4xl font-bold text-slate-900">
-            $39<span className="text-base font-medium text-slate-400"> one-time</span>
+            $49<span className="text-base font-medium text-slate-400"> one-time</span>
           </p>
           <p className="mt-2 text-sm text-slate-500">
             Pay once, unlock Pro for good — no subscription, no recurring charge.
@@ -147,7 +147,7 @@ function Pricing() {
             disabled={isPro}
             className="mt-7 w-full rounded-lg bg-indigo-600 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-default disabled:bg-slate-200 disabled:text-slate-500"
           >
-            {isPro ? "You're on Pro" : 'Get Pro — $39 one-time'}
+            {isPro ? "You're on Pro" : 'Get Pro — $49 one-time'}
           </button>
         </div>
       </div>

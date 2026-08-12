@@ -143,6 +143,13 @@ const PATHS = {
       <path d="M6 11.5h3M6 13.5h5" />
     </>
   ),
+  'unclosed-tag-finder': (
+    <>
+      <path d="M3 5l4 5-4 5" />
+      <path d="M9 15h8" />
+      <path d="M12.5 5.5l3 3-3 3" opacity="0.4" />
+    </>
+  ),
 
   // Converters
   'number-base-converter': (
@@ -259,6 +266,29 @@ const PATHS = {
     <>
       <rect x="3" y="4" width="14" height="12" rx="1.5" />
       <path d="M7 8l-2 2 2 2M13 8l2 2-2 2M11 7l-2 6" />
+    </>
+  ),
+  'css-inliner': (
+    <>
+      <rect x="3" y="4" width="6" height="12" rx="1" />
+      <path d="M11 6h6M11 9h6M11 12h4" />
+      <path d="M9 10h2" opacity="0.6" />
+    </>
+  ),
+  'html-menu-builder': (
+    <>
+      <rect x="3" y="4" width="14" height="3.5" rx="1" />
+      <rect x="3" y="8.5" width="9" height="3" rx="1" opacity="0.6" />
+      <rect x="3" y="12.5" width="9" height="3" rx="1" opacity="0.35" />
+      <path d="M15 10.5l1.3 1.3-1.3 1.3" opacity="0.6" />
+    </>
+  ),
+  'font-pairing-generator': (
+    <>
+      <path d="M5 15V6l2.5-2.5L10 6v9" />
+      <path d="M5.5 11h4" />
+      <path d="M13 15l2-9 2 9" />
+      <path d="M13.7 12.5h2.6" />
     </>
   ),
 

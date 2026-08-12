@@ -160,6 +160,12 @@ export const tools = [
     description: 'Paste a raw HTTP header block and get each header explained.',
     category: TOOL_CATEGORIES.DEBUGGING,
   },
+  {
+    slug: 'unclosed-tag-finder',
+    name: 'Unclosed Tag Finder',
+    description: 'Paste your HTML and find exactly which tags don\'t close properly, with line numbers.',
+    category: TOOL_CATEGORIES.DEBUGGING,
+  },
 
   // --- Converters ---
   {
@@ -268,6 +274,26 @@ export const tools = [
     name: 'HTML5 Editor with Live Preview',
     description: 'Edit HTML, CSS, and JS side-by-side with an instant live preview.',
     category: TOOL_CATEGORIES.DESIGN,
+  },
+  {
+    slug: 'css-inliner',
+    name: 'CSS Inliner',
+    description: 'Convert external or internal CSS rules into inline styles — essential for email template compatibility.',
+    category: TOOL_CATEGORIES.DESIGN,
+  },
+  {
+    slug: 'html-menu-builder',
+    name: 'HTML Menu Builder',
+    description: 'Drag-and-drop a navigation menu, style it, and export the HTML/CSS/JS.',
+    category: TOOL_CATEGORIES.DESIGN,
+    hasProFeatures: true,
+  },
+  {
+    slug: 'font-pairing-generator',
+    name: 'Google Fonts Pairing Generator',
+    description: 'Preview heading/body font combinations from Google Fonts and copy the CSS.',
+    category: TOOL_CATEGORIES.DESIGN,
+    hasProFeatures: true,
   },
 
   // --- Markdown & Text ---

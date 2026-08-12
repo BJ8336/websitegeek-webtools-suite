@@ -111,6 +111,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://websitegeek.net/web-tools/unclosed-tag-finder</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://websitegeek.net/web-tools/number-base-converter</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -187,6 +192,21 @@
   </url>
   <url>
     <loc>https://websitegeek.net/web-tools/html-editor</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://websitegeek.net/web-tools/css-inliner</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://websitegeek.net/web-tools/html-menu-builder</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://websitegeek.net/web-tools/font-pairing-generator</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

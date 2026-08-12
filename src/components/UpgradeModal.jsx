@@ -72,7 +72,7 @@ function UpgradeModal() {
             disabled={isStartingCheckout}
             className="mt-5 w-full rounded-lg bg-indigo-600 py-2.5 font-medium text-white hover:bg-indigo-700 disabled:opacity-60"
           >
-            {isStartingCheckout ? 'Redirecting to checkout…' : 'Get Pro — $39 one-time'}
+            {isStartingCheckout ? 'Redirecting to checkout…' : 'Get Pro — $49 one-time'}
           </button>
         ) : (
           <div className="mt-5">
