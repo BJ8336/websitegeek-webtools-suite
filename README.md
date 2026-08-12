@@ -6,9 +6,13 @@ A sibling product to [WebsiteGeek SEO Suite](https://websitegeek.net/seo-tools/)
 
 ## Status
 
-**Phase 0 (scaffold) is done. Code & Formatting (13 tools) is built and verified.** The remaining 32 tools across 8 categories are registered in `toolsConfig.js` and routed, but still fall back to `ToolPlaceholder`. Build order follows the same category-by-category pattern used for SEO Suite and File Suite.
+**Phase 0 (scaffold) is done. Code & Formatting (13 tools) and Encoding & Security (7 tools) are built and verified.** The remaining 25 tools across 7 categories are registered in `toolsConfig.js` and routed, but still fall back to `ToolPlaceholder`. Build order follows the same category-by-category pattern used for SEO Suite and File Suite.
 
-Code & Formatting tools use `js-beautify`, `terser`, `javascript-obfuscator`, `js-yaml`, `highlight.js`, `svgo/browser`, and `csso` (not `clean-css` — that package touches Node globals like `process`/`fs` even for a plain in-memory minify call, which throws at runtime in a browser bundle despite building without error; caught during real in-browser testing, not by the build). All 13 were functionally tested in-browser, not just build-checked.
+Code & Formatting tools use `js-beautify`, `terser`, `javascript-obfuscator`, `js-yaml`, `highlight.js`, `svgo/browser`, and `csso` (not `clean-css` — that package touches Node globals like `process`/`fs` even for a plain in-memory minify call, which throws at runtime in a browser bundle despite building without error; caught during real in-browser testing, not by the build).
+
+Encoding & Security tools are almost entirely native browser APIs (`crypto.subtle`, `crypto.randomUUID`, `URL`/`URLSearchParams`, `atob`/`btoa` via `TextEncoder`/`TextDecoder`, and the browser's own HTML parser for entity decoding) — the one dependency is `spark-md5`, added because Web Crypto has no MD5 (by design; MD5 is cryptographically broken, but still expected on a general-purpose hash tool). JWT signature verification only supports HS256/384/512 (HMAC) — RS/ES algorithms need the issuer's public key, which this tool never has, so it decodes those but shows a clear "can't verify" note instead of pretending to check. UUID v5 was independently cross-checked against a from-scratch SHA-1 computation in the browser (not just visual inspection) since it has no test fixture in this repo.
+
+All 20 tools built so far were functionally tested in-browser, not just build-checked.
 
 **Planned tools (45, all fully client-side — no API of any kind, free or paid, with one CDN exception noted below):**
 - Code & Formatting (13): Minify & Obfuscate JS/CSS, Unminify (JS/JSON/HTML/CSS), CSS/JS/HTML Beautifier, JSON Formatter/Validator/Minifier/Diff, XML Formatter, YAML Formatter + JSON↔YAML, SVG Optimizer, Online Code Syntax Highlighter
@@ -29,7 +33,7 @@ Code & Formatting tools use `js-beautify`, `terser`, `javascript-obfuscator`, `j
 
 **One tool is a meaningfully bigger build than the rest of the suite:** CSS Inliner needs a real CSS parser plus selector-matching against the parsed HTML DOM, not just string manipulation. Worth sequencing accordingly rather than assuming uniform effort per tool.
 
-**Pro tier:** $49 one-time purchase. Shares the SEO Suite's `websitegeek-seo-suite-api` backend as a third product — the backend's product registry now has a `web-tools` entry and a test-mode `STRIPE_PRICE_ID_WEB_TOOLS` (Development env only). Syntax Highlighter and SVG Optimizer already gate real Pro features (extra themes/separate CSS file; multipass/precision/viewBox controls). Production still needs a live-mode price ID before checkout works for real customers — deliberately deferred until closer to launch.
+**Pro tier:** $49 one-time purchase. Shares the SEO Suite's `websitegeek-seo-suite-api` backend as a third product — the backend's product registry now has a `web-tools` entry and a test-mode `STRIPE_PRICE_ID_WEB_TOOLS` (Development env only). Syntax Highlighter, SVG Optimizer, and UUID Generator already gate real Pro features (extra themes/separate CSS file; multipass/precision/viewBox controls; v5 namespaced UUIDs + bulk generation + download). Production still needs a live-mode price ID before checkout works for real customers — deliberately deferred until closer to launch.
 
 ## Development
 

@@ -18,6 +18,13 @@ import XmlFormatter from './tools/xml-formatter/XmlFormatter'
 import YamlJsonConverter from './tools/yaml-json-converter/YamlJsonConverter'
 import SvgOptimizer from './tools/svg-optimizer/SvgOptimizer'
 import SyntaxHighlighter from './tools/syntax-highlighter/SyntaxHighlighter'
+import Base64Tool from './tools/base64/Base64Tool'
+import UrlEncoder from './tools/url-encoder/UrlEncoder'
+import UrlParser from './tools/url-parser/UrlParser'
+import JwtDecoder from './tools/jwt-decoder/JwtDecoder'
+import HashGenerator from './tools/hash-generator/HashGenerator'
+import HtmlEntity from './tools/html-entity/HtmlEntity'
+import UuidGenerator from './tools/uuid-generator/UuidGenerator'
 
 // Tools with a real implementation. Everything else in toolsConfig still
 // falls back to ToolPlaceholder until its phase is built.
@@ -35,6 +42,13 @@ const TOOL_COMPONENTS = {
   'yaml-json-converter': YamlJsonConverter,
   'svg-optimizer': SvgOptimizer,
   'syntax-highlighter': SyntaxHighlighter,
+  base64: Base64Tool,
+  'url-encoder': UrlEncoder,
+  'url-parser': UrlParser,
+  'jwt-decoder': JwtDecoder,
+  'hash-generator': HashGenerator,
+  'html-entity': HtmlEntity,
+  'uuid-generator': UuidGenerator,
 }
 
 function App() {
