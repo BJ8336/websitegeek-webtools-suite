@@ -46,6 +46,8 @@ import CssFlexboxGenerator from './tools/css-flexbox-generator/CssFlexboxGenerat
 import HtmlTableGenerator from './tools/html-table-generator/HtmlTableGenerator'
 import HtmlEditor from './tools/html-editor/HtmlEditor'
 import ColorPaletteGenerator from './tools/color-palette-generator/ColorPaletteGenerator'
+import CssInliner from './tools/css-inliner/CssInliner'
+import FaviconGenerator from './tools/favicon-generator/FaviconGenerator'
 
 // Tools with a real implementation. Everything else in toolsConfig still
 // falls back to ToolPlaceholder until its phase is built.
@@ -91,6 +93,8 @@ const TOOL_COMPONENTS = {
   'html-table-generator': HtmlTableGenerator,
   'html-editor': HtmlEditor,
   'color-palette-generator': ColorPaletteGenerator,
+  'css-inliner': CssInliner,
+  'favicon-generator': FaviconGenerator,
 }
 
 function App() {
