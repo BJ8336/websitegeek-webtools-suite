@@ -6,7 +6,9 @@ A sibling product to [WebsiteGeek SEO Suite](https://websitegeek.net/seo-tools/)
 
 ## Status
 
-**Phase 0 (scaffold) is done.** All 45 planned tools are registered in `toolsConfig.js` and routed, but every one currently falls back to `ToolPlaceholder` — none has a real implementation yet. Build order will follow the same category-by-category pattern used for SEO Suite and File Suite.
+**Phase 0 (scaffold) is done. Code & Formatting (13 tools) is built and verified.** The remaining 32 tools across 8 categories are registered in `toolsConfig.js` and routed, but still fall back to `ToolPlaceholder`. Build order follows the same category-by-category pattern used for SEO Suite and File Suite.
+
+Code & Formatting tools use `js-beautify`, `terser`, `javascript-obfuscator`, `js-yaml`, `highlight.js`, `svgo/browser`, and `csso` (not `clean-css` — that package touches Node globals like `process`/`fs` even for a plain in-memory minify call, which throws at runtime in a browser bundle despite building without error; caught during real in-browser testing, not by the build). All 13 were functionally tested in-browser, not just build-checked.
 
 **Planned tools (45, all fully client-side — no API of any kind, free or paid, with one CDN exception noted below):**
 - Code & Formatting (13): Minify & Obfuscate JS/CSS, Unminify (JS/JSON/HTML/CSS), CSS/JS/HTML Beautifier, JSON Formatter/Validator/Minifier/Diff, XML Formatter, YAML Formatter + JSON↔YAML, SVG Optimizer, Online Code Syntax Highlighter
@@ -27,7 +29,7 @@ A sibling product to [WebsiteGeek SEO Suite](https://websitegeek.net/seo-tools/)
 
 **One tool is a meaningfully bigger build than the rest of the suite:** CSS Inliner needs a real CSS parser plus selector-matching against the parsed HTML DOM, not just string manipulation. Worth sequencing accordingly rather than assuming uniform effort per tool.
 
-**Pro tier:** $49 one-time purchase (not yet wired to real per-tool benefits — `UpgradeModal.jsx` and `Pricing.jsx` both have `TODO` markers where tool-specific Pro benefits should replace the current generic copy, once the first Pro-gated tools are actually built). Shares the SEO Suite's `websitegeek-seo-suite-api` backend as a third product — **the backend does not yet have a `web-tools` entry in its product registry; that needs to be added, plus a `STRIPE_PRICE_ID_WEB_TOOLS` env var, before checkout will work.**
+**Pro tier:** $49 one-time purchase. Shares the SEO Suite's `websitegeek-seo-suite-api` backend as a third product — the backend's product registry now has a `web-tools` entry and a test-mode `STRIPE_PRICE_ID_WEB_TOOLS` (Development env only). Syntax Highlighter and SVG Optimizer already gate real Pro features (extra themes/separate CSS file; multipass/precision/viewBox controls). Production still needs a live-mode price ID before checkout works for real customers — deliberately deferred until closer to launch.
 
 ## Development
 
