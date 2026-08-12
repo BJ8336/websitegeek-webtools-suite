@@ -36,6 +36,8 @@ import IpAddressTools from './tools/ip-address-tools/IpAddressTools'
 import UtmBuilder from './tools/utm-builder/UtmBuilder'
 import MockDataGenerator from './tools/mock-data-generator/MockDataGenerator'
 import SqlFormatter from './tools/sql-formatter/SqlFormatter'
+import UnixTimestamp from './tools/unix-timestamp/UnixTimestamp'
+import CronGenerator from './tools/cron-generator/CronGenerator'
 
 // Tools with a real implementation. Everything else in toolsConfig still
 // falls back to ToolPlaceholder until its phase is built.
@@ -71,6 +73,8 @@ const TOOL_COMPONENTS = {
   'utm-builder': UtmBuilder,
   'mock-data-generator': MockDataGenerator,
   'sql-formatter': SqlFormatter,
+  'unix-timestamp': UnixTimestamp,
+  'cron-generator': CronGenerator,
 }
 
 function App() {

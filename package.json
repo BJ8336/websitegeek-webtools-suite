@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@faker-js/faker": "^10.5.0",
+    "cronstrue": "^3.24.0",
     "csso": "^5.0.5",
     "diff": "^9.0.0",
     "highlight.js": "^11.11.2",
