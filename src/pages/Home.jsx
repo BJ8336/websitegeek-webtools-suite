@@ -38,7 +38,7 @@ function ToolCard({ tool }) {
 function Home() {
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-wide text-indigo-600">WebsiteGeek Web Developer Suite</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-indigo-600">WebsiteGeek WebTools Suite</p>
       <h1 className="mt-1 text-3xl font-bold text-slate-900">Free, Browser-Based Developer Tools</h1>
       <p className="mt-3 max-w-2xl text-slate-600">
         Formatters, converters, generators, and encoders — right in your browser. The free tools

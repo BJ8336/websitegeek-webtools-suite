@@ -8,17 +8,7 @@ import ToolIcon from './ToolIcon'
 import GoogleSignInButton from './GoogleSignInButton'
 import ThemeToggle from './ThemeToggle'
 
-// No uploaded brand asset exists yet for this product (unlike SEO Suite and
-// File Suite, which use a hosted logo image) — an inline code-bracket glyph
-// avoids depending on an image that doesn't exist, and can be swapped for a
-// real logo later without touching layout.
-function LogoGlyph() {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
-      <path d="M7 5L3 10l4 5M13 5l4 5-4 5" />
-    </svg>
-  )
-}
+const LOGO_URL = 'https://websitegeek.net/wp-content/uploads/2026/08/webtools-suite.png'
 
 function GridIcon() {
   return (
@@ -128,12 +118,12 @@ function SidebarContent({ onNavigate }) {
   return (
     <div className="flex h-full flex-col" onClick={onNavigate}>
       <div className="flex items-center gap-2.5 px-4 py-5">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-white">
-          <LogoGlyph />
+        <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg">
+          <img src={LOGO_URL} alt="" className="h-full w-full object-contain" />
         </span>
         <div className="min-w-0 flex-1 leading-tight">
           <p className="text-sm font-bold text-white">WebsiteGeek</p>
-          <p className="text-xs font-medium text-indigo-400">Web Developer Suite</p>
+          <p className="text-xs font-medium text-indigo-400">WebTools Suite</p>
         </div>
         <ThemeToggle />
       </div>
@@ -241,10 +231,10 @@ function Sidebar() {
         >
           <MenuIcon />
         </button>
-        <span className="flex h-7 w-7 items-center justify-center rounded-md bg-indigo-600 text-white">
-          <LogoGlyph />
+        <span className="h-7 w-7 shrink-0 overflow-hidden rounded-md">
+          <img src={LOGO_URL} alt="" className="h-full w-full object-contain" />
         </span>
-        <span className="min-w-0 flex-1 truncate text-sm font-bold text-white">WebsiteGeek Web Developer Suite</span>
+        <span className="min-w-0 flex-1 truncate text-sm font-bold text-white">WebsiteGeek WebTools Suite</span>
         <ThemeToggle />
       </div>
 

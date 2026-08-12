@@ -79,7 +79,7 @@
 }
 
 /* Indigo accent (this product's brand color — SEO Suite is blue, File Suite
-   is amber, Web Developer Suite is indigo, so the three sibling products
+   is amber, WebTools Suite is indigo, so the three sibling products
    stay visually distinct while sharing the same layout language) */
 .dark .light-surface .bg-indigo-50 {
   background-color: var(--color-indigo-950) !important;

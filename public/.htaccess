@@ -1,4 +1,4 @@
-# WebsiteGeek Web Developer Suite — static hosting config (Apache / cPanel)
+# WebsiteGeek WebTools Suite — static hosting config (Apache / cPanel)
 #
 # This app uses BrowserRouter (real paths like /web-tools/json-formatter), so
 # a direct hit or refresh on a tool URL is a real HTTP request the server has

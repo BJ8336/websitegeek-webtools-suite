@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-const DEFAULT_TITLE = 'WebsiteGeek Web Developer Suite — Free Dev Tools'
+const DEFAULT_TITLE = 'WebsiteGeek WebTools Suite — Free Dev Tools'
 const DEFAULT_DESCRIPTION =
   'Free, browser-based developer tools — formatters, converters, generators, and encoders. Nothing you paste ever leaves your browser.'
 

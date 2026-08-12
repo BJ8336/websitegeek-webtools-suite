@@ -31,8 +31,8 @@ function CheckIcon() {
 
 function Pricing() {
   useDocumentHead({
-    title: 'Pricing | WebsiteGeek Web Developer Suite',
-    description: 'Compare Free and Pro plans for the WebsiteGeek Web Developer Suite.',
+    title: 'Pricing | WebsiteGeek WebTools Suite',
+    description: 'Compare Free and Pro plans for the WebsiteGeek WebTools Suite.',
   })
   const { isPro, refreshSubscriptionStatus } = useSubscription()
   const { openUpgradeModal } = useUpgradeModal()

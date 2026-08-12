@@ -3,7 +3,7 @@ import { useDocumentHead } from '../hooks/useDocumentHead'
 
 function ToolHeader({ tool }) {
   useDocumentHead({
-    title: `${tool.name} — Free Tool | WebsiteGeek Web Developer Suite`,
+    title: `${tool.name} — Free Tool | WebsiteGeek WebTools Suite`,
     description: tool.description,
   })
 

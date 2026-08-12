@@ -53,7 +53,7 @@ function UpgradeModal() {
         className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"
         onClick={(event) => event.stopPropagation()}
       >
-        <h2 className="text-lg font-bold text-slate-900">Unlock WebsiteGeek Web Developer Suite Pro</h2>
+        <h2 className="text-lg font-bold text-slate-900">Unlock WebsiteGeek WebTools Suite Pro</h2>
         <ul className="mt-4 space-y-2 text-sm text-slate-600">
           {BENEFITS.map((benefit) => (
             <li key={benefit} className="flex items-start gap-2">
