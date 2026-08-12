@@ -6,7 +6,9 @@ A sibling product to [WebsiteGeek SEO Suite](https://websitegeek.net/seo-tools/)
 
 ## Status
 
-**Phase 0 (scaffold) is done. 44 of 45 tools are built and verified** — every category except Markdown & Text (Lorem Ipsum Generator, the last one, still falls back to `ToolPlaceholder`). Build order followed the same category-by-category pattern used for SEO Suite and File Suite.
+**All 45 tools are built and verified.** Build order followed the same category-by-category pattern used for SEO Suite and File Suite, working through all 9 categories.
+
+Markdown & Text: Lorem Ipsum Generator is hand-rolled (no dependency) — a small classical-Latin word bank plus word/sentence/paragraph assembly, with a toggle for the traditional "Lorem ipsum dolor sit amet…" opening and an HTML `<p>`-wrap option for paragraph mode. Verified exact counts across all three modes (words/sentences/paragraphs) and that the classic-opening toggle works correctly in both directions.
 
 CSS & Design (11 tools, the largest single category) was built and verified in five sub-batches. Color Picker/Converter, PX to REM, and the CSS Gradient/Grid/Flexbox/HTML Table generators are hand-rolled (no dependencies) — HSL/HSV/RGB math verified against textbook reference values, generated CSS confirmed via `getComputedStyle` on the live preview rather than visual inspection alone. HTML5 Editor's preview iframe uses `sandbox="allow-scripts"` (an opaque-origin sandbox that still runs JS — unlike every other iframe in this suite, this tool's whole point is executing user-authored code) — verified via `postMessage` that scripts genuinely execute while the parent still can't reach the iframe's DOM. Color Palette Generator's Pro dominant-color extraction (bucketed frequency counting over Canvas pixel data) was checked against a synthetic image with known per-color pixel counts. CSS Inliner reuses the browser's real CSS parser and `Element.matches()` (a hidden `sandbox="allow-same-origin"` iframe, since a `DOMParser` document never populates `<style>.sheet`) for specificity-aware cascade resolution — found and fixed a real bug where `instanceof CSSStyleRule` silently evaluated false for every rule (parsed-in-iframe objects belong to *that* realm's constructor, not the parent's), which meant nothing was ever being inlined despite no visible error; fixed by checking the realm-independent `.type` property instead, verified against specificity conflicts, `!important` in both directions, and `@media` preservation. Favicon Generator hand-rolls a PNG-in-ICO encoder, verified by loading the generated file back through a real `<img>` tag to confirm the browser can actually decode it, plus a JSZip round-trip check for the Pro `.zip` bundle. Google Fonts Pairing Generator — the one tool in the whole suite allowed to call a live CDN — was verified by checking `document.fonts` for real `FontFace` entries registered from Google's actual CSS response, not just that the request didn't error.
 
@@ -24,9 +26,9 @@ Code & Formatting tools use `js-beautify`, `terser`, `javascript-obfuscator`, `j
 
 Encoding & Security tools are almost entirely native browser APIs (`crypto.subtle`, `crypto.randomUUID`, `URL`/`URLSearchParams`, `atob`/`btoa` via `TextEncoder`/`TextDecoder`, and the browser's own HTML parser for entity decoding) — the one dependency is `spark-md5`, added because Web Crypto has no MD5 (by design; MD5 is cryptographically broken, but still expected on a general-purpose hash tool). JWT signature verification only supports HS256/384/512 (HMAC) — RS/ES algorithms need the issuer's public key, which this tool never has, so it decodes those but shows a clear "can't verify" note instead of pretending to check. UUID v5 was independently cross-checked against a from-scratch SHA-1 computation in the browser (not just visual inspection) since it has no test fixture in this repo.
 
-All 44 tools built so far were functionally tested in-browser, not just build-checked.
+All 45 tools were functionally tested in-browser, not just build-checked.
 
-**Planned tools (45, all fully client-side — no API of any kind, free or paid, with one CDN exception noted below):**
+**Full tool roster (45, all fully client-side — no API of any kind, free or paid, with one CDN exception noted below):**
 - Code & Formatting (13): Minify & Obfuscate JS/CSS, Unminify (JS/JSON/HTML/CSS), CSS/JS/HTML Beautifier, JSON Formatter/Validator/Minifier/Diff, XML Formatter, YAML Formatter + JSON↔YAML, SVG Optimizer, Online Code Syntax Highlighter
 - Encoding & Security (7): Base64, URL Encode/Decode, URL Parser, JWT Decoder, Hash Generator, HTML Entity Encoder/Decoder, UUID Generator
 - Debugging & Testing (4): Text Diff, Regex Tester, HTTP Header Parser (paste-and-parse mode), Unclosed Tag Finder
@@ -45,7 +47,9 @@ All 44 tools built so far were functionally tested in-browser, not just build-ch
 
 **One tool is a meaningfully bigger build than the rest of the suite:** CSS Inliner needs a real CSS parser plus selector-matching against the parsed HTML DOM, not just string manipulation. Worth sequencing accordingly rather than assuming uniform effort per tool.
 
-**Pro tier:** $49 one-time purchase. Shares the SEO Suite's `websitegeek-seo-suite-api` backend as a third product — the backend's product registry now has a `web-tools` entry and a test-mode `STRIPE_PRICE_ID_WEB_TOOLS` (Development env only). Nine tools already gate real Pro features: Syntax Highlighter (themes/separate CSS), SVG Optimizer (multipass/precision/viewBox), UUID Generator (v5 + bulk + download), Mock Data Generator (extra fields/count/CSV), Color Palette Generator (image color extraction), Favicon Generator (full size set + .ico + .zip), and Google Fonts Pairing Generator (free-pick mode). Production still needs a live-mode price ID before checkout works for real customers — deliberately deferred until closer to launch.
+**Pro tier:** $49 one-time purchase. Shares the SEO Suite's `websitegeek-seo-suite-api` backend as a third product — the backend's product registry now has a `web-tools` entry and a test-mode `STRIPE_PRICE_ID_WEB_TOOLS` (Development env only). Seven tools gate real Pro features: Syntax Highlighter (themes/separate CSS), SVG Optimizer (multipass/precision/viewBox), UUID Generator (v5 + bulk + download), Mock Data Generator (extra fields/count/CSV), Color Palette Generator (image color extraction), Favicon Generator (full size set + .ico + .zip), and Google Fonts Pairing Generator (free-pick mode). Production still needs a live-mode price ID before checkout works for real customers — deliberately deferred until closer to launch.
+
+**Next up:** real payments (Production Stripe price ID + go-live checklist), then whatever comes after — the tool roster itself is done.
 
 ## Development
 
@@ -64,4 +68,4 @@ Output goes to `dist/`.
 
 ## Project structure
 
-Mirrors File Suite's structure — see that project's README for the general pattern (`components/`, `context/`, `data/`, `pages/`, `tools/`). One difference worth noting: most tools here take pasted text as input rather than a file, so there's no `FileDropzone`-equivalent shared component yet — each tool will likely use a plain `<textarea>` input/output pair, added to `/components` once the pattern is established by the first couple of tools built.
+Mirrors File Suite's structure — see that project's README for the general pattern (`components/`, `context/`, `data/`, `pages/`, `tools/`). One difference worth noting: most tools here take pasted text as input, so there's no shared `FileDropzone`-equivalent component — the handful of tools that do take a file (Favicon Generator, Color Palette Generator's image mode, Hash Generator, Base64) each use a plain `<input type="file">` directly, since none of them share enough drop-zone UI to be worth factoring out.

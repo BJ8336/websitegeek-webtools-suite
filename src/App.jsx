@@ -49,6 +49,7 @@ import ColorPaletteGenerator from './tools/color-palette-generator/ColorPaletteG
 import CssInliner from './tools/css-inliner/CssInliner'
 import FaviconGenerator from './tools/favicon-generator/FaviconGenerator'
 import FontPairingGenerator from './tools/font-pairing-generator/FontPairingGenerator'
+import LoremIpsum from './tools/lorem-ipsum/LoremIpsum'
 
 // Tools with a real implementation. Everything else in toolsConfig still
 // falls back to ToolPlaceholder until its phase is built.
@@ -97,6 +98,7 @@ const TOOL_COMPONENTS = {
   'css-inliner': CssInliner,
   'favicon-generator': FaviconGenerator,
   'font-pairing-generator': FontPairingGenerator,
+  'lorem-ipsum': LoremIpsum,
 }
 
 function App() {
