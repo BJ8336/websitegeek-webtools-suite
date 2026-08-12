@@ -38,6 +38,12 @@ import MockDataGenerator from './tools/mock-data-generator/MockDataGenerator'
 import SqlFormatter from './tools/sql-formatter/SqlFormatter'
 import UnixTimestamp from './tools/unix-timestamp/UnixTimestamp'
 import CronGenerator from './tools/cron-generator/CronGenerator'
+import ColorPicker from './tools/color-picker/ColorPicker'
+import PxToRem from './tools/px-to-rem/PxToRem'
+import CssGradientGenerator from './tools/css-gradient-generator/CssGradientGenerator'
+import CssGridGenerator from './tools/css-grid-generator/CssGridGenerator'
+import CssFlexboxGenerator from './tools/css-flexbox-generator/CssFlexboxGenerator'
+import HtmlTableGenerator from './tools/html-table-generator/HtmlTableGenerator'
 
 // Tools with a real implementation. Everything else in toolsConfig still
 // falls back to ToolPlaceholder until its phase is built.
@@ -75,6 +81,12 @@ const TOOL_COMPONENTS = {
   'sql-formatter': SqlFormatter,
   'unix-timestamp': UnixTimestamp,
   'cron-generator': CronGenerator,
+  'color-picker': ColorPicker,
+  'px-to-rem': PxToRem,
+  'css-gradient-generator': CssGradientGenerator,
+  'css-grid-generator': CssGridGenerator,
+  'css-flexbox-generator': CssFlexboxGenerator,
+  'html-table-generator': HtmlTableGenerator,
 }
 
 function App() {
