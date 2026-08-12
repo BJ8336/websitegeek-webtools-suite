@@ -35,6 +35,7 @@ import Slugify from './tools/slugify/Slugify'
 import IpAddressTools from './tools/ip-address-tools/IpAddressTools'
 import UtmBuilder from './tools/utm-builder/UtmBuilder'
 import MockDataGenerator from './tools/mock-data-generator/MockDataGenerator'
+import SqlFormatter from './tools/sql-formatter/SqlFormatter'
 
 // Tools with a real implementation. Everything else in toolsConfig still
 // falls back to ToolPlaceholder until its phase is built.
@@ -69,6 +70,7 @@ const TOOL_COMPONENTS = {
   'ip-address-tools': IpAddressTools,
   'utm-builder': UtmBuilder,
   'mock-data-generator': MockDataGenerator,
+  'sql-formatter': SqlFormatter,
 }
 
 function App() {
