@@ -178,6 +178,7 @@ export const tools = [
     name: 'Unclosed Tag Finder',
     description: 'Paste your HTML and find exactly which tags don\'t close properly, with line numbers.',
     category: TOOL_CATEGORIES.DEBUGGING,
+    hasProFeatures: true,
   },
 
   // --- Converters ---
@@ -192,6 +193,7 @@ export const tools = [
     name: 'Markdown to HTML Converter',
     description: 'Convert Markdown to clean HTML with a live preview.',
     category: TOOL_CATEGORIES.CONVERTERS,
+    hasProFeatures: true,
   },
   {
     slug: 'slugify',
@@ -227,6 +229,7 @@ export const tools = [
     name: 'SQL Formatter',
     description: 'Pretty-print SQL queries for MySQL, PostgreSQL, and other common dialects.',
     category: TOOL_CATEGORIES.DATA_SQL,
+    hasProFeatures: true,
   },
 
   // --- Date & Time ---
@@ -241,6 +244,7 @@ export const tools = [
     name: 'Cron Generator',
     description: 'Build a cron expression with a form, or decode an existing one into plain English.',
     category: TOOL_CATEGORIES.DATE_TIME,
+    hasProFeatures: true,
   },
 
   // --- CSS & Design ---
@@ -293,6 +297,7 @@ export const tools = [
     name: 'HTML5 Editor with Live Preview',
     description: 'Edit HTML, CSS, and JS side-by-side with an instant live preview.',
     category: TOOL_CATEGORIES.DESIGN,
+    hasProFeatures: true,
   },
   {
     slug: 'css-inliner',

@@ -103,4 +103,71 @@ export function findUnclosedTags(html) {
   return issues
 }
 
+// Rebuilds the document with every issue resolved: a stray closing tag is
+// dropped, and a tag left open when its enclosing ancestor closes gets an
+// inserted closing tag right at that point — the same auto-closing point a
+// browser's own parser would pick. maskNonMarkup never changes string
+// length, so indices found scanning the masked copy still line up with the
+// original `html` used for the actual output.
+export function fixUnclosedTags(html) {
+  const masked = maskNonMarkup(html)
+  const tagRe = /<(\/?)([a-zA-Z][a-zA-Z0-9-]*)([^<>]*)>/g
+  const stack = []
+  const output = []
+  let lastIndex = 0
+  let match
+
+  while ((match = tagRe.exec(masked))) {
+    const [full, closingSlash, rawName, rest] = match
+    const name = rawName.toLowerCase()
+    const matchStart = match.index
+    const matchEnd = match.index + full.length
+
+    if (closingSlash) {
+      let depth = -1
+      for (let i = stack.length - 1; i >= 0; i--) {
+        if (stack[i].name === name) {
+          depth = i
+          break
+        }
+      }
+      if (depth === -1) {
+        // Stray close: copy the text before it, then drop the tag itself.
+        output.push(html.slice(lastIndex, matchStart))
+        lastIndex = matchEnd
+      } else {
+        output.push(html.slice(lastIndex, matchStart))
+        for (let i = stack.length - 1; i > depth; i--) {
+          output.push(`</${stack[i].name}>`)
+        }
+        stack.length = depth
+        output.push(html.slice(matchStart, matchEnd))
+        lastIndex = matchEnd
+      }
+    } else {
+      const selfClosing = /\/\s*$/.test(rest)
+      if (!selfClosing && !VOID_ELEMENTS.has(name)) {
+        stack.push({ name })
+      }
+    }
+  }
+
+  output.push(html.slice(lastIndex))
+  for (let i = stack.length - 1; i >= 0; i--) {
+    output.push(`</${stack[i].name}>`)
+  }
+
+  return output.join('')
+}
+
+export function issuesToCsv(issues) {
+  const escape = (value) => {
+    const str = String(value)
+    return /[",\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str
+  }
+  const header = 'line,tag,issue'
+  const rows = issues.map((i) => [i.line, i.tag, i.type].map(escape).join(','))
+  return [header, ...rows].join('\n')
+}
+
 export { VOID_ELEMENTS, RAW_TEXT_ELEMENTS }

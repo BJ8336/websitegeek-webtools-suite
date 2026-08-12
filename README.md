@@ -47,7 +47,15 @@ All 45 tools were functionally tested in-browser, not just build-checked.
 
 **One tool is a meaningfully bigger build than the rest of the suite:** CSS Inliner needs a real CSS parser plus selector-matching against the parsed HTML DOM, not just string manipulation. Worth sequencing accordingly rather than assuming uniform effort per tool.
 
-**Pro tier:** $49 one-time purchase. Shares the SEO Suite's `websitegeek-seo-suite-api` backend as a third product — the backend's product registry now has a `web-tools` entry and a test-mode `STRIPE_PRICE_ID_WEB_TOOLS` (Development env only). Seven tools gate real Pro features: Syntax Highlighter (themes/separate CSS), SVG Optimizer (multipass/precision/viewBox), UUID Generator (v5 + bulk + download), Mock Data Generator (extra fields/count/CSV), Color Palette Generator (image color extraction), Favicon Generator (full size set + .ico + .zip), and Google Fonts Pairing Generator (free-pick mode). Production still needs a live-mode price ID before checkout works for real customers — deliberately deferred until closer to launch.
+**Pro tier:** $49 one-time purchase. Shares the SEO Suite's `websitegeek-seo-suite-api` backend as a third product — the backend's product registry has a `web-tools` entry, and both test-mode (Development) and live-mode (Production) `STRIPE_PRICE_ID_WEB_TOOLS` are now configured, verified end-to-end with a real test-mode purchase. Twelve tools gate real Pro features:
+- Syntax Highlighter (themes/separate CSS), SVG Optimizer (multipass/precision/viewBox), UUID Generator (v5 + bulk + download), Mock Data Generator (extra fields/count/CSV), Color Palette Generator (image color extraction), Favicon Generator (full size set + .ico + .zip), Google Fonts Pairing Generator (free-pick mode) — the original seven.
+- **Unclosed Tag Finder** — free tier keeps full detection unlimited; Pro adds auto-fix (download the corrected HTML) and an exportable CSV issue report. The fix was verified by re-running detection on its own output and confirming zero remaining issues.
+- **SQL Formatter** — free tier covers 4 common dialects (Standard SQL, MySQL, PostgreSQL, SQLite); Pro unlocks the other 5 (MariaDB, T-SQL, PL/SQL, BigQuery, Snowflake).
+- **Cron Generator** — free tier covers single-value builder fields plus decode; Pro adds advanced field syntax (ranges/lists/steps like `*/15`) and a "next 5 run times" preview, hand-rolled with a brute-force by-minute search verified against the POSIX day-of-month/day-of-week OR rule.
+- **Markdown to HTML** — free tier is unlimited live preview + HTML source; Pro adds a one-click self-contained `.html` download.
+- **HTML5 Editor** — free tier is unlimited live preview across all 3 panels; Pro adds a bundled `.html` download and one-click formatting (reuses `js-beautify`, already a dependency for the Beautifier tools).
+
+All Pro-gated tools still keep their free tier genuinely useful on its own — nothing was nerfed to create the split.
 
 **Next up:** real payments (Production Stripe price ID + go-live checklist), then whatever comes after — the tool roster itself is done.
 

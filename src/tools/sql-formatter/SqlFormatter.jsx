@@ -1,16 +1,22 @@
 import { useState } from 'react'
 import ToolHeader from '../../components/ToolHeader'
 import CodeArea from '../../components/CodeArea'
+import FreeProNote from '../../components/FreeProNote'
 import { getToolBySlug } from '../../data/toolsConfig'
 import { copyToClipboard } from '../../utils/downloadFile'
+import { useSubscription } from '../../context/SubscriptionContext'
+import { useUpgradeModal } from '../../context/UpgradeModalContext'
 
 const tool = getToolBySlug('sql-formatter')
 
-const DIALECTS = [
+const FREE_DIALECTS = [
   { key: 'sql', label: 'Standard SQL' },
   { key: 'mysql', label: 'MySQL' },
   { key: 'postgresql', label: 'PostgreSQL' },
   { key: 'sqlite', label: 'SQLite' },
+]
+
+const PRO_DIALECTS = [
   { key: 'mariadb', label: 'MariaDB' },
   { key: 'transactsql', label: 'SQL Server (T-SQL)' },
   { key: 'plsql', label: 'Oracle (PL/SQL)' },
@@ -34,6 +40,17 @@ function SqlFormatter() {
   const [output, setOutput] = useState('')
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
+  const { isPro } = useSubscription()
+  const { openUpgradeModal } = useUpgradeModal()
+
+  const handleDialectChange = (next) => {
+    const isProDialect = PRO_DIALECTS.some((d) => d.key === next)
+    if (isProDialect && !isPro) {
+      openUpgradeModal()
+      return
+    }
+    setDialect(next)
+  }
 
   const handleFormat = async () => {
     setCopied(false)
@@ -55,17 +72,28 @@ function SqlFormatter() {
     <div>
       <ToolHeader tool={tool} />
 
+      <FreeProNote
+        free={`${FREE_DIALECTS.length} common dialects (${FREE_DIALECTS.map((d) => d.label).join(', ')}).`}
+        pro={`All 9 dialects, adding ${PRO_DIALECTS.map((d) => d.label).join(', ')}.`}
+      />
+
       <div className="mb-4 flex flex-wrap items-end gap-4">
         <label className="flex flex-col gap-1.5 text-sm text-slate-700">
           Dialect
           <select
             value={dialect}
-            onChange={(e) => setDialect(e.target.value)}
+            onChange={(e) => handleDialectChange(e.target.value)}
             className="rounded-lg border border-slate-300 p-2 text-sm focus:border-indigo-500 focus:outline-none"
           >
-            {DIALECTS.map((d) => (
+            {FREE_DIALECTS.map((d) => (
               <option key={d.key} value={d.key}>
                 {d.label}
+              </option>
+            ))}
+            {PRO_DIALECTS.map((d) => (
+              <option key={d.key} value={d.key}>
+                {d.label}
+                {!isPro ? ' 🔒' : ''}
               </option>
             ))}
           </select>
