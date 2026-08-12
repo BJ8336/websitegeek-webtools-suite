@@ -6,7 +6,9 @@ A sibling product to [WebsiteGeek SEO Suite](https://websitegeek.net/seo-tools/)
 
 ## Status
 
-**Phase 0 (scaffold) is done. Code & Formatting (13 tools) and Encoding & Security (7 tools) are built and verified.** The remaining 25 tools across 7 categories are registered in `toolsConfig.js` and routed, but still fall back to `ToolPlaceholder`. Build order follows the same category-by-category pattern used for SEO Suite and File Suite.
+**Phase 0 (scaffold) is done. Code & Formatting (13 tools), Encoding & Security (7 tools), and Debugging & Testing (4 tools) are built and verified.** The remaining 21 tools across 6 categories are registered in `toolsConfig.js` and routed, but still fall back to `ToolPlaceholder`. Build order follows the same category-by-category pattern used for SEO Suite and File Suite.
+
+Debugging & Testing tools: Text Diff uses `diff` (jsdiff) for real line/word Myers diffing. Regex Tester and HTTP Header Parser are pure native JS (`RegExp`, string parsing) with a curated explanation table for ~40 common headers. Unclosed Tag Finder is a hand-rolled tag-stack scanner (not `DOMParser`, which silently auto-corrects malformed HTML instead of reporting it) — it masks out `<script>`/`<style>` bodies and HTML comments so tag-like text inside them is never mistaken for real markup, and recovers from overlapping/mismatched tags the way a browser would (auto-closing everything above a matched ancestor) while still reporting each tag that never got its own closing tag. Verified against a hand-traced sample with overlapping tags, script/style/comment content containing fake tags, and stray closing tags — all resolved correctly.
 
 Code & Formatting tools use `js-beautify`, `terser`, `javascript-obfuscator`, `js-yaml`, `highlight.js`, `svgo/browser`, and `csso` (not `clean-css` — that package touches Node globals like `process`/`fs` even for a plain in-memory minify call, which throws at runtime in a browser bundle despite building without error; caught during real in-browser testing, not by the build).
 

@@ -25,6 +25,10 @@ import JwtDecoder from './tools/jwt-decoder/JwtDecoder'
 import HashGenerator from './tools/hash-generator/HashGenerator'
 import HtmlEntity from './tools/html-entity/HtmlEntity'
 import UuidGenerator from './tools/uuid-generator/UuidGenerator'
+import TextDiff from './tools/text-diff/TextDiff'
+import RegexTester from './tools/regex-tester/RegexTester'
+import HttpHeaderParser from './tools/http-header-parser/HttpHeaderParser'
+import UnclosedTagFinder from './tools/unclosed-tag-finder/UnclosedTagFinder'
 
 // Tools with a real implementation. Everything else in toolsConfig still
 // falls back to ToolPlaceholder until its phase is built.
@@ -49,6 +53,10 @@ const TOOL_COMPONENTS = {
   'hash-generator': HashGenerator,
   'html-entity': HtmlEntity,
   'uuid-generator': UuidGenerator,
+  'text-diff': TextDiff,
+  'regex-tester': RegexTester,
+  'http-header-parser': HttpHeaderParser,
+  'unclosed-tag-finder': UnclosedTagFinder,
 }
 
 function App() {
