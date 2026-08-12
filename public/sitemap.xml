@@ -11,6 +11,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://websitegeek.net/web-tools/unminify</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://websitegeek.net/web-tools/css-beautifier</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -126,6 +131,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://websitegeek.net/web-tools/slugify</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://websitegeek.net/web-tools/ip-address-tools</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -201,7 +211,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://websitegeek.net/web-tools/html-menu-builder</loc>
+    <loc>https://websitegeek.net/web-tools/px-to-rem</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

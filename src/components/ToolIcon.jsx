@@ -8,6 +8,12 @@ const PATHS = {
       <path d="M9 16l2-12" />
     </>
   ),
+  unminify: (
+    <>
+      <path d="M4 6l3 4-3 4M16 6l-3 4 3 4" opacity="0.4" />
+      <path d="M8 5h4M7 8h6M7.5 11h5M8 14h4" />
+    </>
+  ),
   'css-beautifier': (
     <>
       <path d="M4 4h12v12H4z" />
@@ -165,6 +171,13 @@ const PATHS = {
       <path d="M11 8h6M11 11h6M11 14h4" />
     </>
   ),
+  slugify: (
+    <>
+      <path d="M4 7h5M4 10h3M4 13h4" opacity="0.4" />
+      <path d="M11 10h5" />
+      <path d="M9 7l2 3-2 3" opacity="0.5" />
+    </>
+  ),
 
   // Web & HTTP
   'ip-address-tools': (
@@ -275,12 +288,12 @@ const PATHS = {
       <path d="M9 10h2" opacity="0.6" />
     </>
   ),
-  'html-menu-builder': (
+  'px-to-rem': (
     <>
-      <rect x="3" y="4" width="14" height="3.5" rx="1" />
-      <rect x="3" y="8.5" width="9" height="3" rx="1" opacity="0.6" />
-      <rect x="3" y="12.5" width="9" height="3" rx="1" opacity="0.35" />
-      <path d="M15 10.5l1.3 1.3-1.3 1.3" opacity="0.6" />
+      <path d="M4 6h4v8H4z" />
+      <path d="M6 4v2M6 14v2" />
+      <path d="M9.5 10h1.4" />
+      <path d="M13 6c2 0 3 1.2 3 3s-1 3-3 3M13 6v8" />
     </>
   ),
   'font-pairing-generator': (

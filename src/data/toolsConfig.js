@@ -35,6 +35,12 @@ export const tools = [
     category: TOOL_CATEGORIES.CODE,
   },
   {
+    slug: 'unminify',
+    name: 'Unminify',
+    description: 'Reverse minification for JavaScript, JSON, HTML/XML, and CSS — beautify compressed code for debugging and auditing.',
+    category: TOOL_CATEGORIES.CODE,
+  },
+  {
     slug: 'css-beautifier',
     name: 'CSS Beautifier',
     description: 'Reformat minified or messy CSS into clean, readable code.',
@@ -180,6 +186,12 @@ export const tools = [
     description: 'Convert Markdown to clean HTML with a live preview.',
     category: TOOL_CATEGORIES.CONVERTERS,
   },
+  {
+    slug: 'slugify',
+    name: 'Slugify',
+    description: 'Convert any string into a clean, SEO-friendly URL slug — with separator, case, and latinization options.',
+    category: TOOL_CATEGORIES.CONVERTERS,
+  },
 
   // --- Web & HTTP ---
   {
@@ -282,11 +294,10 @@ export const tools = [
     category: TOOL_CATEGORIES.DESIGN,
   },
   {
-    slug: 'html-menu-builder',
-    name: 'HTML Menu Builder',
-    description: 'Drag-and-drop a navigation menu, style it, and export the HTML/CSS/JS.',
+    slug: 'px-to-rem',
+    name: 'PX to REM Converter',
+    description: 'Convert pixel values to REM units for scalable, accessible web typography.',
     category: TOOL_CATEGORIES.DESIGN,
-    hasProFeatures: true,
   },
   {
     slug: 'font-pairing-generator',
