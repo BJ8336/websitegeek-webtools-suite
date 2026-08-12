@@ -48,6 +48,7 @@ import HtmlEditor from './tools/html-editor/HtmlEditor'
 import ColorPaletteGenerator from './tools/color-palette-generator/ColorPaletteGenerator'
 import CssInliner from './tools/css-inliner/CssInliner'
 import FaviconGenerator from './tools/favicon-generator/FaviconGenerator'
+import FontPairingGenerator from './tools/font-pairing-generator/FontPairingGenerator'
 
 // Tools with a real implementation. Everything else in toolsConfig still
 // falls back to ToolPlaceholder until its phase is built.
@@ -95,6 +96,7 @@ const TOOL_COMPONENTS = {
   'color-palette-generator': ColorPaletteGenerator,
   'css-inliner': CssInliner,
   'favicon-generator': FaviconGenerator,
+  'font-pairing-generator': FontPairingGenerator,
 }
 
 function App() {
