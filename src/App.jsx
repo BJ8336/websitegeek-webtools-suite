@@ -29,6 +29,9 @@ import TextDiff from './tools/text-diff/TextDiff'
 import RegexTester from './tools/regex-tester/RegexTester'
 import HttpHeaderParser from './tools/http-header-parser/HttpHeaderParser'
 import UnclosedTagFinder from './tools/unclosed-tag-finder/UnclosedTagFinder'
+import NumberBaseConverter from './tools/number-base-converter/NumberBaseConverter'
+import MarkdownToHtml from './tools/markdown-to-html/MarkdownToHtml'
+import Slugify from './tools/slugify/Slugify'
 
 // Tools with a real implementation. Everything else in toolsConfig still
 // falls back to ToolPlaceholder until its phase is built.
@@ -57,6 +60,9 @@ const TOOL_COMPONENTS = {
   'regex-tester': RegexTester,
   'http-header-parser': HttpHeaderParser,
   'unclosed-tag-finder': UnclosedTagFinder,
+  'number-base-converter': NumberBaseConverter,
+  'markdown-to-html': MarkdownToHtml,
+  slugify: Slugify,
 }
 
 function App() {
