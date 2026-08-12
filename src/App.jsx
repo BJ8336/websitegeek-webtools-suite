@@ -44,6 +44,8 @@ import CssGradientGenerator from './tools/css-gradient-generator/CssGradientGene
 import CssGridGenerator from './tools/css-grid-generator/CssGridGenerator'
 import CssFlexboxGenerator from './tools/css-flexbox-generator/CssFlexboxGenerator'
 import HtmlTableGenerator from './tools/html-table-generator/HtmlTableGenerator'
+import HtmlEditor from './tools/html-editor/HtmlEditor'
+import ColorPaletteGenerator from './tools/color-palette-generator/ColorPaletteGenerator'
 
 // Tools with a real implementation. Everything else in toolsConfig still
 // falls back to ToolPlaceholder until its phase is built.
@@ -87,6 +89,8 @@ const TOOL_COMPONENTS = {
   'css-grid-generator': CssGridGenerator,
   'css-flexbox-generator': CssFlexboxGenerator,
   'html-table-generator': HtmlTableGenerator,
+  'html-editor': HtmlEditor,
+  'color-palette-generator': ColorPaletteGenerator,
 }
 
 function App() {
