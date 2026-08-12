@@ -78,6 +78,13 @@ const PATHS = {
       <path d="M7.5 10.5l1.8 1.8L13 8" />
     </>
   ),
+  'syntax-highlighter': (
+    <>
+      <rect x="3" y="4" width="14" height="12" rx="1.5" />
+      <path d="M6.5 8l-2 2 2 2M13.5 8l2 2-2 2M11 7l-2 6" opacity="0.5" />
+      <path d="M6 6.5h1.5" />
+    </>
+  ),
 
   // Encoding & Security
   base64: (

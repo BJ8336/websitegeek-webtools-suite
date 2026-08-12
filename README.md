@@ -6,10 +6,10 @@ A sibling product to [WebsiteGeek SEO Suite](https://websitegeek.net/seo-tools/)
 
 ## Status
 
-**Phase 0 (scaffold) is done.** All 44 planned tools are registered in `toolsConfig.js` and routed, but every one currently falls back to `ToolPlaceholder` — none has a real implementation yet. Build order will follow the same category-by-category pattern used for SEO Suite and File Suite.
+**Phase 0 (scaffold) is done.** All 45 planned tools are registered in `toolsConfig.js` and routed, but every one currently falls back to `ToolPlaceholder` — none has a real implementation yet. Build order will follow the same category-by-category pattern used for SEO Suite and File Suite.
 
-**Planned tools (44, all fully client-side — no API of any kind, free or paid, with one CDN exception noted below):**
-- Code & Formatting (12): Minify & Obfuscate JS/CSS, Unminify (JS/JSON/HTML/CSS), CSS/JS/HTML Beautifier, JSON Formatter/Validator/Minifier/Diff, XML Formatter, YAML Formatter + JSON↔YAML, SVG Optimizer
+**Planned tools (45, all fully client-side — no API of any kind, free or paid, with one CDN exception noted below):**
+- Code & Formatting (13): Minify & Obfuscate JS/CSS, Unminify (JS/JSON/HTML/CSS), CSS/JS/HTML Beautifier, JSON Formatter/Validator/Minifier/Diff, XML Formatter, YAML Formatter + JSON↔YAML, SVG Optimizer, Online Code Syntax Highlighter
 - Encoding & Security (7): Base64, URL Encode/Decode, URL Parser, JWT Decoder, Hash Generator, HTML Entity Encoder/Decoder, UUID Generator
 - Debugging & Testing (4): Text Diff, Regex Tester, HTTP Header Parser (paste-and-parse mode), Unclosed Tag Finder
 - Converters (3): Number Base Converter, Markdown to HTML, Slugify

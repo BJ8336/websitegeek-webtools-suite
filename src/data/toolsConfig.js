@@ -101,6 +101,13 @@ export const tools = [
     category: TOOL_CATEGORIES.CODE,
     hasProFeatures: true,
   },
+  {
+    slug: 'syntax-highlighter',
+    name: 'Online Code Syntax Highlighter',
+    description: 'Paste code, pick a language and theme, and generate syntax-highlighted HTML with inline or separate CSS.',
+    category: TOOL_CATEGORIES.CODE,
+    hasProFeatures: true,
+  },
 
   // --- Encoding & Security ---
   {

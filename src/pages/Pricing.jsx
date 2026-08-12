@@ -6,7 +6,7 @@ import { useToast } from '../context/ToastContext'
 import { useDocumentHead } from '../hooks/useDocumentHead'
 
 const FREE_FEATURES = [
-  '44 free tools, fully usable — no signup required',
+  '45 free tools, fully usable — no signup required',
   'Every tool does its core job for free — nothing is a locked "preview"',
   'Formatters, converters, generators, and encoders, all client-side',
   'Nothing you paste or upload is ever sent to a server',
@@ -86,7 +86,7 @@ function Pricing() {
       <div className="text-center">
         <h1 className="text-3xl font-bold text-slate-900">Simple, honest pricing</h1>
         <p className="mx-auto mt-2 max-w-xl text-slate-600">
-          All 44 tools work for free, no signup, no usage cap — nothing you paste or upload ever
+          All 45 tools work for free, no signup, no usage cap — nothing you paste or upload ever
           leaves your browser. Pro raises batch limits and unlocks deeper configuration on top.
         </p>
       </div>
