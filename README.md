@@ -57,23 +57,6 @@ All 45 tools were functionally tested in-browser, not just build-checked.
 
 All Pro-gated tools still keep their free tier genuinely useful on its own — nothing was nerfed to create the split.
 
-**Next up:** real payments (Production Stripe price ID + go-live checklist), then whatever comes after — the tool roster itself is done.
-
-## Development
-
-```bash
-npm install
-npm run dev
-```
-
-Dev server runs at `http://localhost:5173/web-tools/` (base path matches the planned deploy target `https://websitegeek.net/web-tools/`).
-
-```bash
-npm run build
-```
-
-Output goes to `dist/`.
-
 ## Project structure
 
 Mirrors File Suite's structure — see that project's README for the general pattern (`components/`, `context/`, `data/`, `pages/`, `tools/`). One difference worth noting: most tools here take pasted text as input, so there's no shared `FileDropzone`-equivalent component — the handful of tools that do take a file (Favicon Generator, Color Palette Generator's image mode, Hash Generator, Base64) each use a plain `<input type="file">` directly, since none of them share enough drop-zone UI to be worth factoring out.
